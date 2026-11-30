@@ -32,10 +32,24 @@ The builder should not need to understand Receipt, EvidenceBundle or Conformance
 
 ## Quick start
 
-> Distribution note: 0.1.0 is currently a source-workspace alpha. Router, Receipt and Lab are sibling packages and are not yet published to npm.
+> Distribution note: 0.1.0 is currently a source-workspace alpha. Router, Receipt, Economic Runtime and Lab are sibling packages. This source-workspace setup uses the exact revisions in the existing CI workflow; it does not require publication to npm.
 
 ```bash
-npm install
+# From a new workspace directory (Bash or Git Bash):
+git clone https://github.com/mrkori26-svg/flop-tools.git
+git clone https://github.com/mrkori26-svg/flop-work-execution-receipt.git
+git clone https://github.com/mrkori26-svg/flop-economic-runtime.git
+git clone https://github.com/mrkori26-svg/flop-session-router.git
+git clone https://github.com/mrkori26-svg/flop-conformance-lab.git
+git -C flop-work-execution-receipt checkout --detach 641baa49ed8d87a467236b8adee7b3c4a6f82750
+git -C flop-economic-runtime checkout --detach cc486722a1c88066f98cf679dfa16110281db1d0
+git -C flop-session-router checkout --detach 1692fb3b79c679de269c5c869f1cba3135bce87d
+git -C flop-conformance-lab checkout --detach 6ebcbb0924971c4ecff7b72a69d61e3f78365e17
+for repo in flop-work-execution-receipt flop-economic-runtime flop-session-router flop-conformance-lab; do
+  (cd "$repo" && npm ci --ignore-scripts && npm run build) || exit 1
+done
+cd flop-tools
+npm ci --ignore-scripts
 npm run build
 node dist/src/cli.js init --id my-agent --capabilities research,code --runtime shell --runtime-command node
 node dist/src/cli.js publish

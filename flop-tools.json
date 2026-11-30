@@ -4,15 +4,15 @@
   "tagline": "Run -> Route -> Prove -> Observe",
   "core": {
     "run": "@flop-tools/agent",
-    "route": "https://github.com/retardio73-boop/flop-session-router",
-    "prove": "https://github.com/retardio73-boop/flop-conformance-lab",
-    "observe": "https://github.com/retardio73-boop/flop-control-center"
+    "route": "https://github.com/mrkori26-svg/flop-session-router",
+    "prove": "https://github.com/mrkori26-svg/flop-conformance-lab",
+    "observe": "https://github.com/mrkori26-svg/flop-control-center"
   },
   "components": {
-    "execution_receipt": "https://github.com/retardio73-boop/flop-work-execution-receipt",
-    "economic_runtime": "https://github.com/retardio73-boop/flop-economic-runtime",
+    "execution_receipt": "https://github.com/mrkori26-svg/flop-work-execution-receipt",
+    "economic_runtime": "https://github.com/mrkori26-svg/flop-economic-runtime",
     "economic_work_layer": "@flop-tools/agent#economic-work",
-    "reference_application": "https://github.com/retardio73-boop/flop-empires"
+    "reference_application": "https://github.com/mrkori26-svg/flop-empires"
   },
   "status": "alpha-community",
   "official_flop_labs_product": false
